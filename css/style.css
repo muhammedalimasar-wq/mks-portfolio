@@ -270,3 +270,17 @@ body{overflow-x:clip}
 .ftr-mail{color:#8E8689}
 @media(max-width:900px){.svd,.steps6,.values{grid-template-columns:1fr 1fr}.team{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.svd,.steps6,.values,.team{grid-template-columns:1fr}.comm{padding:32px 20px}.svd-h{font-size:22px}}
+
+/* project cards — style B (gold frame + name panel) */
+.pcard.pb{padding:10px}
+.pcard.pb .im{height:auto;aspect-ratio:4/3;border-radius:calc(var(--r) - 4px)}
+.pcard.pb .im::after{content:"";position:absolute;inset:10px;border:1px solid rgba(201,163,91,.75);pointer-events:none;z-index:1}
+.pcard.pb .im img.lg{position:absolute;top:18px;inset-inline-end:18px;width:auto;height:20px;z-index:2;transform:none!important}
+.pcard.pb .bd{flex-direction:row;gap:14px;align-items:flex-start;padding:16px 8px 8px}
+.pcard.pb .no{font-weight:800;font-size:30px;line-height:1;color:transparent;-webkit-text-stroke:1px var(--gold)}
+.pcard.pb .tx{min-width:0;display:flex;flex-direction:column;gap:3px}
+.pcard.pb .t{font-size:19px}
+.pcard.pb .en{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut2)}
+.pcard.pb .m{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:7px;font-size:12px}
+.pcard.pb .tg{color:var(--gold);border:1px solid rgba(201,163,91,.5);border-radius:20px;padding:2px 10px}
+.pcard.pb .ct{color:var(--mut2)}

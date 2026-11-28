@@ -16,6 +16,7 @@
   const waText = (M.lang === 'ar' ? 'مهتم بمشروع: ' : 'Interested in: ') + P.title;
 
   const similar = M.projects.filter(x => x.id !== p.id && (x.cat === p.cat || x.scope.some(s => p.scope.includes(s)))).slice(0, 3);
+  const c0 = p.cover || 0;
 
   main.innerHTML = `
     <div class="crumb"><a href="index.html">${t('crumb_home')}</a> / <a href="index.html#work">${t('crumb_work')}</a> / <span style="color:var(--tx)">${P.title}</span></div>
@@ -24,25 +25,21 @@
       ${p.test ? `<div style="margin-top:10px;font-size:13px;color:var(--mut2)">${t('test_note')}</div>` : ''}</div>
       <a class="btn btn-gold" id="pWa" href="${M.wa(waText)}" ${M.site.whatsapp ? 'target="_blank" rel="noopener"' : ''}>${t('want_like')}</a>
     </div>
-    <div class="gal-main fu" id="galMain"><img id="galImg" src="${p.images[0]}" alt="${P.title}" style="${p.cat === 'dwg' ? 'object-fit:contain;background:#F4F2EF' : ''}"></div>
+    <div class="gal-main fu" id="galMain"><img id="galImg" src="${p.images[c0]}" alt="${P.title}" style="${p.cat === 'dwg' ? 'object-fit:contain;background:#F4F2EF' : ''}"></div>
     <div class="gal-thumbs" id="galThumbs">
-      ${p.images.map((im, i) => `<button type="button" class="${i ? '' : 'on'}" data-g="${i}" aria-label="${i + 1}"><img src="${im}" alt="" loading="lazy"></button>`).join('')}
+      ${p.images.map((im, i) => `<button type="button" class="${i === c0 ? 'on' : ''}" data-g="${i}" aria-label="${i + 1}"><img src="${im}" alt="" loading="lazy"></button>`).join('')}
     </div>
 
     <div class="p-body">
       <div style="flex:2 1 520px;min-width:0" class="rv">
         <h2>${t('about_proj')}</h2><p>${P.desc}</p>
-        <h2 style="margin-top:36px">${t('scope')}</h2>
-        <div class="chips">${p.scope.map(s => `<span>${cat(s)}</span>`).join('')}</div>
+        ${p.scope.length ? `<h2 style="margin-top:36px">${t('scope')}</h2>
+        <div class="chips">${p.scope.map(s => `<span>${cat(s)}</span>`).join('')}</div>` : ''}
       </div>
       <aside class="side rv">
         <h2>${t('data')}</h2>
         <dl>
-          <dt>${t('k_type')}</dt><dd>${P.type}</dd>
-          <dt>${t('k_place')}</dt><dd>${P.place}</dd>
-          <dt>${t('k_area')}</dt><dd>${p.area}</dd>
-          <dt>${t('k_year')}</dt><dd>${p.year}</dd>
-          <dt>${t('k_status')}</dt><dd>${L(p.status)}</dd>
+          ${[['k_type', P.type], ['k_place', P.place], ['k_area', p.area], ['k_year', p.year], ['k_status', L(p.status)], ['n_imgs', p.images.length]].filter(r => r[1]).map(r => `<dt>${r[0] === 'n_imgs' ? (M.lang === 'ar' ? 'عدد الصور' : 'Images') : t(r[0])}</dt><dd>${r[1]}</dd>`).join('')}
         </dl>
       </aside>
     </div>
@@ -62,7 +59,7 @@
     ${similar.length ? `<h2 style="margin:72px 0 24px;font-size:28px">${t('similar')}</h2>
     <div class="pgrid">${similar.map((x, i) => `
       <a class="pcard rv" href="project.html?id=${x.id}" style="transition-delay:${i * .1}s">
-        <div class="im"><span class="badge">${cat(x.cat)}</span><img src="${x.images[0]}" alt="" loading="lazy"><div class="ov"><span>${t('see_project_arrow')}</span></div></div>
+        <div class="im"><span class="badge">${cat(x.cat)}</span><img src="${M.cover(x)}" alt="" loading="lazy"><div class="ov"><span>${t('see_project_arrow')}</span></div></div>
         <div class="bd"><div class="t">${L(x).title}</div><div class="m">${L(x).meta}</div></div></a>`).join('')}</div>` : ''}
   `;
 

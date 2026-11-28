@@ -1,0 +1,681 @@
+/* MKS Group — المشاريع بالصور (اتولدت أوتوماتيك). cat: in تصميم داخلي | ex واجهات. cover = رقم صورة الكافر.
+   الأسماء والكافر ممكن تتعدل من لوحة التحكم. */
+(function(){var P=[
+ {
+  "id": "in-01",
+  "cat": "in",
+  "cover": 25,
+  "images": [
+   "img/w/in-01/01.jpg",
+   "img/w/in-01/02.jpg",
+   "img/w/in-01/03.jpg",
+   "img/w/in-01/04.jpg",
+   "img/w/in-01/05.jpg",
+   "img/w/in-01/06.jpg",
+   "img/w/in-01/07.jpg",
+   "img/w/in-01/08.jpg",
+   "img/w/in-01/09.jpg",
+   "img/w/in-01/10.jpg",
+   "img/w/in-01/11.jpg",
+   "img/w/in-01/12.jpg",
+   "img/w/in-01/13.jpg",
+   "img/w/in-01/14.jpg",
+   "img/w/in-01/15.jpg",
+   "img/w/in-01/16.jpg",
+   "img/w/in-01/17.jpg",
+   "img/w/in-01/18.jpg",
+   "img/w/in-01/19.jpg",
+   "img/w/in-01/20.jpg",
+   "img/w/in-01/21.jpg",
+   "img/w/in-01/22.jpg",
+   "img/w/in-01/23.jpg",
+   "img/w/in-01/24.jpg",
+   "img/w/in-01/25.jpg",
+   "img/w/in-01/26.jpg",
+   "img/w/in-01/27.jpg",
+   "img/w/in-01/28.jpg",
+   "img/w/in-01/29.jpg",
+   "img/w/in-01/30.jpg"
+  ],
+  "ar": {
+   "title": "شقة التجمع الخامس I",
+   "type": "سكني",
+   "place": "التجمع الخامس، القاهرة",
+   "desc": "تصميم داخلي متكامل لشقة سكنية: ريسبشن ومعيشة وسفرة ومطبخ وغرف نوم وحمامات، بخامات دافئة وإضاءة مخفية وتفاصيل خشبية.",
+   "meta": "تصميم داخلي · سكني"
+  },
+  "en": {
+   "title": "New Cairo Residence I",
+   "type": "Residential",
+   "place": "New Cairo, Cairo",
+   "desc": "Full interior design for a residential apartment: reception, living, dining, kitchen, bedrooms and bathrooms, with warm materials, concealed lighting and timber details.",
+   "meta": "Interior design · Residential"
+  }
+ },
+ {
+  "id": "in-02",
+  "cat": "in",
+  "cover": 9,
+  "images": [
+   "img/w/in-02/01.jpg",
+   "img/w/in-02/02.jpg",
+   "img/w/in-02/03.jpg",
+   "img/w/in-02/04.jpg",
+   "img/w/in-02/05.jpg",
+   "img/w/in-02/06.jpg",
+   "img/w/in-02/07.jpg",
+   "img/w/in-02/08.jpg",
+   "img/w/in-02/09.jpg",
+   "img/w/in-02/10.jpg"
+  ],
+  "ar": {
+   "title": "شقة التجمع الخامس II",
+   "type": "سكني",
+   "place": "التجمع الخامس، القاهرة",
+   "desc": "تصميم داخلي لريسبشن وسفرة ومطبخ وممرات شقة سكنية، بجدران رخامية وتكسيات خشبية ومدفأة ديكورية.",
+   "meta": "تصميم داخلي · سكني"
+  },
+  "en": {
+   "title": "New Cairo Residence II",
+   "type": "Residential",
+   "place": "New Cairo, Cairo",
+   "desc": "Interior design for the reception, dining, kitchen and corridors of an apartment, with marble walls, timber cladding and a decorative fireplace.",
+   "meta": "Interior design · Residential"
+  }
+ },
+ {
+  "id": "in-03",
+  "cat": "in",
+  "cover": 0,
+  "images": [
+   "img/w/in-03/01.jpg",
+   "img/w/in-03/02.jpg",
+   "img/w/in-03/03.jpg",
+   "img/w/in-03/04.jpg",
+   "img/w/in-03/05.jpg",
+   "img/w/in-03/06.jpg",
+   "img/w/in-03/07.jpg",
+   "img/w/in-03/08.jpg",
+   "img/w/in-03/09.jpg",
+   "img/w/in-03/10.jpg",
+   "img/w/in-03/11.jpg"
+  ],
+  "ar": {
+   "title": "شقة العاشر من رمضان",
+   "type": "سكني",
+   "place": "العاشر من رمضان",
+   "desc": "تصميم داخلي لريسبشن وسفرة ومطبخ وغرفة نوم رئيسية بطابع مودرن هادئ ولمسات ذهبية.",
+   "meta": "تصميم داخلي · سكني"
+  },
+  "en": {
+   "title": "10th of Ramadan Residence",
+   "type": "Residential",
+   "place": "10th of Ramadan City",
+   "desc": "Interior design for the reception, dining, kitchen and master bedroom in a calm modern style with gold accents.",
+   "meta": "Interior design · Residential"
+  }
+ },
+ {
+  "id": "in-04",
+  "cat": "in",
+  "cover": 7,
+  "images": [
+   "img/w/in-04/01.jpg",
+   "img/w/in-04/02.jpg",
+   "img/w/in-04/03.jpg",
+   "img/w/in-04/04.jpg",
+   "img/w/in-04/05.jpg",
+   "img/w/in-04/06.jpg",
+   "img/w/in-04/07.jpg",
+   "img/w/in-04/08.jpg",
+   "img/w/in-04/09.jpg",
+   "img/w/in-04/10.jpg",
+   "img/w/in-04/11.jpg",
+   "img/w/in-04/12.jpg",
+   "img/w/in-04/13.jpg",
+   "img/w/in-04/14.jpg",
+   "img/w/in-04/15.jpg",
+   "img/w/in-04/16.jpg",
+   "img/w/in-04/17.jpg",
+   "img/w/in-04/18.jpg",
+   "img/w/in-04/19.jpg",
+   "img/w/in-04/20.jpg",
+   "img/w/in-04/21.jpg",
+   "img/w/in-04/22.jpg",
+   "img/w/in-04/23.jpg",
+   "img/w/in-04/24.jpg",
+   "img/w/in-04/25.jpg",
+   "img/w/in-04/26.jpg",
+   "img/w/in-04/27.jpg",
+   "img/w/in-04/28.jpg",
+   "img/w/in-04/29.jpg",
+   "img/w/in-04/30.jpg",
+   "img/w/in-04/31.jpg",
+   "img/w/in-04/32.jpg",
+   "img/w/in-04/33.jpg",
+   "img/w/in-04/34.jpg"
+  ],
+  "ar": {
+   "title": "شقة كلاسيك معاصر",
+   "type": "سكني",
+   "place": "القاهرة",
+   "desc": "شقة كاملة بطابع كلاسيك معاصر: ريسبشن واسع بنجف وستائر ثقيلة، ومطبخ مفتوح، وغرف نوم وحمامات بتفاصيل مدروسة.",
+   "meta": "تصميم داخلي · سكني"
+  },
+  "en": {
+   "title": "Contemporary Classic Apartment",
+   "type": "Residential",
+   "place": "Cairo",
+   "desc": "A complete apartment in a contemporary classic style: a generous reception with chandeliers and layered drapery, an open kitchen, bedrooms and bathrooms.",
+   "meta": "Interior design · Residential"
+  }
+ },
+ {
+  "id": "in-05",
+  "cat": "in",
+  "cover": 0,
+  "images": [
+   "img/w/in-05/01.jpg",
+   "img/w/in-05/02.jpg",
+   "img/w/in-05/03.jpg",
+   "img/w/in-05/04.jpg",
+   "img/w/in-05/05.jpg",
+   "img/w/in-05/06.jpg",
+   "img/w/in-05/07.jpg",
+   "img/w/in-05/08.jpg",
+   "img/w/in-05/09.jpg",
+   "img/w/in-05/10.jpg",
+   "img/w/in-05/11.jpg",
+   "img/w/in-05/12.jpg",
+   "img/w/in-05/13.jpg",
+   "img/w/in-05/14.jpg",
+   "img/w/in-05/15.jpg",
+   "img/w/in-05/16.jpg",
+   "img/w/in-05/17.jpg"
+  ],
+  "ar": {
+   "title": "شقة مودرن هادئة",
+   "type": "سكني",
+   "place": "القاهرة",
+   "desc": "شقة كاملة بألوان محايدة وخطوط بسيطة: معيشة وسفرة وغرف نوم وحمامات.",
+   "meta": "تصميم داخلي · سكني"
+  },
+  "en": {
+   "title": "Calm Modern Apartment",
+   "type": "Residential",
+   "place": "Cairo",
+   "desc": "A complete apartment in neutral tones and clean lines: living, dining, bedrooms and bathrooms.",
+   "meta": "Interior design · Residential"
+  }
+ },
+ {
+  "id": "in-06",
+  "cat": "in",
+  "cover": 5,
+  "images": [
+   "img/w/in-06/01.jpg",
+   "img/w/in-06/02.jpg",
+   "img/w/in-06/03.jpg",
+   "img/w/in-06/04.jpg",
+   "img/w/in-06/05.jpg",
+   "img/w/in-06/06.jpg",
+   "img/w/in-06/07.jpg",
+   "img/w/in-06/08.jpg",
+   "img/w/in-06/09.jpg",
+   "img/w/in-06/10.jpg",
+   "img/w/in-06/11.jpg",
+   "img/w/in-06/12.jpg",
+   "img/w/in-06/13.jpg",
+   "img/w/in-06/14.jpg",
+   "img/w/in-06/15.jpg",
+   "img/w/in-06/16.jpg",
+   "img/w/in-06/17.jpg",
+   "img/w/in-06/18.jpg",
+   "img/w/in-06/19.jpg",
+   "img/w/in-06/20.jpg",
+   "img/w/in-06/21.jpg",
+   "img/w/in-06/22.jpg",
+   "img/w/in-06/23.jpg",
+   "img/w/in-06/24.jpg",
+   "img/w/in-06/25.jpg",
+   "img/w/in-06/26.jpg",
+   "img/w/in-06/27.jpg",
+   "img/w/in-06/28.jpg",
+   "img/w/in-06/29.jpg",
+   "img/w/in-06/30.jpg",
+   "img/w/in-06/31.jpg",
+   "img/w/in-06/32.jpg",
+   "img/w/in-06/33.jpg",
+   "img/w/in-06/34.jpg",
+   "img/w/in-06/35.jpg",
+   "img/w/in-06/36.jpg",
+   "img/w/in-06/37.jpg",
+   "img/w/in-06/38.jpg",
+   "img/w/in-06/39.jpg",
+   "img/w/in-06/40.jpg",
+   "img/w/in-06/41.jpg"
+  ],
+  "ar": {
+   "title": "شقة مودرن رمادي",
+   "type": "سكني",
+   "place": "القاهرة",
+   "desc": "شقة كاملة بدرجات الرمادي والخشب: ريسبشن وسفرة ومطبخ داكن وغرف نوم ودريسنج وحمامات بالرخام الأسود.",
+   "meta": "تصميم داخلي · سكني"
+  },
+  "en": {
+   "title": "Modern Grey Residence",
+   "type": "Residential",
+   "place": "Cairo",
+   "desc": "A complete apartment in grey and timber tones: reception, dining, a dark kitchen, bedrooms, dressing rooms and black-marble bathrooms.",
+   "meta": "Interior design · Residential"
+  }
+ },
+ {
+  "id": "in-07",
+  "cat": "in",
+  "cover": 3,
+  "images": [
+   "img/w/in-07/01.jpg",
+   "img/w/in-07/02.jpg",
+   "img/w/in-07/03.jpg",
+   "img/w/in-07/04.jpg",
+   "img/w/in-07/05.jpg",
+   "img/w/in-07/06.jpg",
+   "img/w/in-07/07.jpg",
+   "img/w/in-07/08.jpg",
+   "img/w/in-07/09.jpg",
+   "img/w/in-07/10.jpg",
+   "img/w/in-07/11.jpg",
+   "img/w/in-07/12.jpg",
+   "img/w/in-07/13.jpg",
+   "img/w/in-07/14.jpg",
+   "img/w/in-07/15.jpg",
+   "img/w/in-07/16.jpg",
+   "img/w/in-07/17.jpg",
+   "img/w/in-07/18.jpg",
+   "img/w/in-07/19.jpg",
+   "img/w/in-07/20.jpg",
+   "img/w/in-07/21.jpg",
+   "img/w/in-07/22.jpg",
+   "img/w/in-07/23.jpg",
+   "img/w/in-07/24.jpg",
+   "img/w/in-07/25.jpg",
+   "img/w/in-07/26.jpg",
+   "img/w/in-07/27.jpg"
+  ],
+  "ar": {
+   "title": "شقة مودرن دافئة",
+   "type": "سكني",
+   "place": "القاهرة",
+   "desc": "شقة كاملة بطابع مودرن دافئ: مدخل وسفرة ومعيشة وغرف نوم أطفال ورئيسية ومطبخ وحمامات.",
+   "meta": "تصميم داخلي · سكني"
+  },
+  "en": {
+   "title": "Warm Modern Apartment",
+   "type": "Residential",
+   "place": "Cairo",
+   "desc": "A complete apartment in a warm modern style: entrance, dining, living, master and children’s bedrooms, kitchen and bathrooms.",
+   "meta": "Interior design · Residential"
+  }
+ },
+ {
+  "id": "in-08",
+  "cat": "in",
+  "cover": 6,
+  "images": [
+   "img/w/in-08/01.jpg",
+   "img/w/in-08/02.jpg",
+   "img/w/in-08/03.jpg",
+   "img/w/in-08/04.jpg",
+   "img/w/in-08/05.jpg",
+   "img/w/in-08/06.jpg",
+   "img/w/in-08/07.jpg",
+   "img/w/in-08/08.jpg",
+   "img/w/in-08/09.jpg",
+   "img/w/in-08/10.jpg",
+   "img/w/in-08/11.jpg",
+   "img/w/in-08/12.jpg",
+   "img/w/in-08/13.jpg",
+   "img/w/in-08/14.jpg",
+   "img/w/in-08/15.jpg",
+   "img/w/in-08/16.jpg",
+   "img/w/in-08/17.jpg",
+   "img/w/in-08/18.jpg",
+   "img/w/in-08/19.jpg",
+   "img/w/in-08/20.jpg",
+   "img/w/in-08/21.jpg"
+  ],
+  "ar": {
+   "title": "شقة نيو كلاسيك",
+   "type": "سكني",
+   "place": "القاهرة",
+   "desc": "شقة كاملة بطابع نيو كلاسيك: ريسبشن ومعيشة وسفرة ومكتب وغرف نوم ودريسنج.",
+   "meta": "تصميم داخلي · سكني"
+  },
+  "en": {
+   "title": "Neo-Classic Apartment",
+   "type": "Residential",
+   "place": "Cairo",
+   "desc": "A complete apartment in a neo-classic style: reception, living, dining, study, bedrooms and dressing rooms.",
+   "meta": "Interior design · Residential"
+  }
+ },
+ {
+  "id": "in-09",
+  "cat": "in",
+  "cover": 2,
+  "images": [
+   "img/w/in-09/01.jpg",
+   "img/w/in-09/02.jpg",
+   "img/w/in-09/03.jpg",
+   "img/w/in-09/04.jpg",
+   "img/w/in-09/05.jpg",
+   "img/w/in-09/06.jpg",
+   "img/w/in-09/07.jpg",
+   "img/w/in-09/08.jpg",
+   "img/w/in-09/09.jpg",
+   "img/w/in-09/10.jpg"
+  ],
+  "ar": {
+   "title": "مجلس عربي",
+   "type": "سكني",
+   "place": "",
+   "desc": "تصميم مجلس عربي بجلسات أرضية وأسقف ديكورية ومشربيات وإضاءة دافئة.",
+   "meta": "تصميم داخلي · سكني"
+  },
+  "en": {
+   "title": "Arabian Majlis",
+   "type": "Residential",
+   "place": "",
+   "desc": "An Arabian majlis with floor seating, decorative ceilings, mashrabiya screens and warm lighting.",
+   "meta": "Interior design · Residential"
+  }
+ },
+ {
+  "id": "in-10",
+  "cat": "in",
+  "cover": 0,
+  "images": [
+   "img/w/in-10/01.jpg",
+   "img/w/in-10/02.jpg",
+   "img/w/in-10/03.jpg",
+   "img/w/in-10/04.jpg",
+   "img/w/in-10/05.jpg",
+   "img/w/in-10/06.jpg",
+   "img/w/in-10/07.jpg",
+   "img/w/in-10/08.jpg",
+   "img/w/in-10/09.jpg",
+   "img/w/in-10/10.jpg",
+   "img/w/in-10/11.jpg",
+   "img/w/in-10/12.jpg",
+   "img/w/in-10/13.jpg",
+   "img/w/in-10/14.jpg",
+   "img/w/in-10/15.jpg",
+   "img/w/in-10/16.jpg",
+   "img/w/in-10/17.jpg",
+   "img/w/in-10/18.jpg",
+   "img/w/in-10/19.jpg",
+   "img/w/in-10/20.jpg",
+   "img/w/in-10/21.jpg",
+   "img/w/in-10/22.jpg",
+   "img/w/in-10/23.jpg",
+   "img/w/in-10/24.jpg"
+  ],
+  "ar": {
+   "title": "عيادة طبية",
+   "type": "طبي",
+   "place": "",
+   "desc": "تصميم داخلي لعيادة طبية: الاستقبال والانتظار وغرف الكشف، بتصميم مريح وعملي.",
+   "meta": "تصميم داخلي · طبي"
+  },
+  "en": {
+   "title": "Medical Clinic",
+   "type": "Medical",
+   "place": "",
+   "desc": "Interior design for a medical clinic: reception, waiting and examination rooms, comfortable and practical.",
+   "meta": "Interior design · Medical"
+  }
+ },
+ {
+  "id": "in-11",
+  "cat": "in",
+  "cover": 0,
+  "images": [
+   "img/w/in-11/01.jpg",
+   "img/w/in-11/02.jpg",
+   "img/w/in-11/03.jpg",
+   "img/w/in-11/04.jpg",
+   "img/w/in-11/05.jpg",
+   "img/w/in-11/06.jpg"
+  ],
+  "ar": {
+   "title": "مكتب إداري",
+   "type": "إداري",
+   "place": "",
+   "desc": "تصميم مكتب إداري بخامات هادئة ولمسات لونية وإضاءة مريحة للعمل.",
+   "meta": "تصميم داخلي · إداري"
+  },
+  "en": {
+   "title": "Executive Office",
+   "type": "Office",
+   "place": "",
+   "desc": "An executive office with calm materials, accents of colour and comfortable working light.",
+   "meta": "Interior design · Office"
+  }
+ },
+ {
+  "id": "in-12",
+  "cat": "in",
+  "cover": 2,
+  "images": [
+   "img/w/in-12/01.jpg",
+   "img/w/in-12/02.jpg",
+   "img/w/in-12/03.jpg",
+   "img/w/in-12/04.jpg"
+  ],
+  "ar": {
+   "title": "محل مجوهرات وساعات",
+   "type": "تجاري",
+   "place": "",
+   "desc": "تصميم واجهة وعرض داخلي لمحل مجوهرات وساعات، بفترينات مضيئة وتكسيات خشبية.",
+   "meta": "تصميم داخلي · تجاري"
+  },
+  "en": {
+   "title": "Jewelry & Watch Boutique",
+   "type": "Commercial",
+   "place": "",
+   "desc": "Shopfront and interior display for a jewelry and watch boutique, with illuminated showcases and timber cladding.",
+   "meta": "Interior design · Commercial"
+  }
+ },
+ {
+  "id": "ex-01",
+  "cat": "ex",
+  "cover": 0,
+  "images": [
+   "img/w/ex-01/01.jpg",
+   "img/w/ex-01/02.jpg",
+   "img/w/ex-01/03.jpg",
+   "img/w/ex-01/04.jpg",
+   "img/w/ex-01/05.jpg",
+   "img/w/ex-01/06.jpg",
+   "img/w/ex-01/07.jpg",
+   "img/w/ex-01/08.jpg"
+  ],
+  "ar": {
+   "title": "مبنى إداري بكاسرات بيضاء",
+   "type": "إداري",
+   "place": "",
+   "desc": "تصميم واجهات مبنى إداري بكاسرات رأسية بيضاء ومنحنيات وتكسيات نحاسية عند الدور الأرضي.",
+   "meta": "واجهات · إداري"
+  },
+  "en": {
+   "title": "Corporate Office Building",
+   "type": "Office",
+   "place": "",
+   "desc": "Facade design for an office building with white vertical fins, curved volumes and copper cladding at ground level.",
+   "meta": "Facades · Office"
+  }
+ },
+ {
+  "id": "ex-02",
+  "cat": "ex",
+  "cover": 3,
+  "images": [
+   "img/w/ex-02/01.jpg",
+   "img/w/ex-02/02.jpg",
+   "img/w/ex-02/03.jpg",
+   "img/w/ex-02/04.jpg",
+   "img/w/ex-02/05.jpg",
+   "img/w/ex-02/06.jpg",
+   "img/w/ex-02/07.jpg",
+   "img/w/ex-02/08.jpg",
+   "img/w/ex-02/09.jpg",
+   "img/w/ex-02/10.jpg"
+  ],
+  "ar": {
+   "title": "مبنى بواجهة مخرّمة",
+   "type": "مبنى عام",
+   "place": "",
+   "desc": "تصميم واجهات مبنى عام بأغلفة معدنية مخرّمة منحنية تُضاء ليلًا.",
+   "meta": "واجهات · مبنى عام"
+  },
+  "en": {
+   "title": "Perforated Facade Building",
+   "type": "Public",
+   "place": "",
+   "desc": "Facade design for a public building wrapped in curved perforated metal skins that glow at night.",
+   "meta": "Facades · Public"
+  }
+ },
+ {
+  "id": "ex-03",
+  "cat": "ex",
+  "cover": 1,
+  "images": [
+   "img/w/ex-03/01.jpg",
+   "img/w/ex-03/02.jpg",
+   "img/w/ex-03/03.jpg",
+   "img/w/ex-03/04.jpg",
+   "img/w/ex-03/05.jpg"
+  ],
+  "ar": {
+   "title": "مبنى تجاري بكسوة نحاسية",
+   "type": "تجاري",
+   "place": "",
+   "desc": "تصميم واجهات مبنى تجاري بكاسرات وكسوة بلون النحاس ومدخل زجاجي مرتفع.",
+   "meta": "واجهات · تجاري"
+  },
+  "en": {
+   "title": "Copper Commercial Building",
+   "type": "Commercial",
+   "place": "",
+   "desc": "Facade design for a commercial building with copper-toned fins and cladding and a tall glazed entrance.",
+   "meta": "Facades · Commercial"
+  }
+ },
+ {
+  "id": "ex-04",
+  "cat": "ex",
+  "cover": 1,
+  "images": [
+   "img/w/ex-04/01.jpg",
+   "img/w/ex-04/02.jpg",
+   "img/w/ex-04/03.jpg",
+   "img/w/ex-04/04.jpg",
+   "img/w/ex-04/05.jpg",
+   "img/w/ex-04/06.jpg"
+  ],
+  "ar": {
+   "title": "مبنى تجاري بمشربية خشبية",
+   "type": "تجاري",
+   "place": "",
+   "desc": "تصميم واجهات مبنى تجاري بمظلة خشبية وأعمدة مائلة ومشربيات ذهبية.",
+   "meta": "واجهات · تجاري"
+  },
+  "en": {
+   "title": "Mashrabiya Commercial Building",
+   "type": "Commercial",
+   "place": "",
+   "desc": "Facade design for a commercial building with a timber canopy, raked columns and golden mashrabiya screens.",
+   "meta": "Facades · Commercial"
+  }
+ },
+ {
+  "id": "ex-05",
+  "cat": "ex",
+  "cover": 2,
+  "images": [
+   "img/w/ex-05/01.jpg",
+   "img/w/ex-05/02.jpg",
+   "img/w/ex-05/03.jpg",
+   "img/w/ex-05/04.jpg",
+   "img/w/ex-05/05.jpg",
+   "img/w/ex-05/06.jpg"
+  ],
+  "ar": {
+   "title": "مقر إداري حديث",
+   "type": "إداري",
+   "place": "",
+   "desc": "تصميم واجهات مقر إداري بكتل بنية وواجهات زجاجية وإضاءة معمارية.",
+   "meta": "واجهات · إداري"
+  },
+  "en": {
+   "title": "Modern Headquarters",
+   "type": "Office",
+   "place": "",
+   "desc": "Facade design for a headquarters building with bronze volumes, glazed fronts and architectural lighting.",
+   "meta": "Facades · Office"
+  }
+ },
+ {
+  "id": "ex-06",
+  "cat": "ex",
+  "cover": 0,
+  "images": [
+   "img/w/ex-06/01.jpg",
+   "img/w/ex-06/02.jpg",
+   "img/w/ex-06/03.jpg"
+  ],
+  "ar": {
+   "title": "مجمع تجاري بكاسرات ذهبية",
+   "type": "تجاري",
+   "place": "",
+   "desc": "تصميم واجهات مجمع تجاري بكاسرات ذهبية ومدخل بشاشة عرض.",
+   "meta": "واجهات · تجاري"
+  },
+  "en": {
+   "title": "Golden Fins Commercial Complex",
+   "type": "Commercial",
+   "place": "",
+   "desc": "Facade design for a commercial complex with golden fins and an entrance framed by a media screen.",
+   "meta": "Facades · Commercial"
+  }
+ },
+ {
+  "id": "ex-07",
+  "cat": "ex",
+  "cover": 0,
+  "images": [
+   "img/w/ex-07/01.jpg",
+   "img/w/ex-07/02.jpg",
+   "img/w/ex-07/03.jpg"
+  ],
+  "ar": {
+   "title": "عمارة سكنية",
+   "type": "سكني",
+   "place": "",
+   "desc": "تصميم واجهات عمارة سكنية بشرفات ومحلات تجارية في الدور الأرضي.",
+   "meta": "واجهات · سكني"
+  },
+  "en": {
+   "title": "Residential Building",
+   "type": "Residential",
+   "place": "",
+   "desc": "Facade design for a residential building with balconies and retail at ground level.",
+   "meta": "Facades · Residential"
+  }
+ }
+];
+P.forEach(function(p){p.scope=p.scope||[];p.sheets=p.sheets||[];p.area=p.area||'';p.year=p.year||'';});
+window.MKS.projects=P;})();

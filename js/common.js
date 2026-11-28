@@ -30,10 +30,10 @@
       p4_t: 'اعتماد الخامات والنماذج', p4_p: 'اعتماد العينات وطرق التنفيذ والنماذج بالحجم الطبيعي قبل التوريد.',
       p5_t: 'التنفيذ بنقاط فحص', p5_p: 'لا تبدأ مرحلة قبل اجتياز سابقتها للفحص، مع تقارير دورية للتقدم والجودة والسلامة.',
       p6_t: 'الاختبار والتسليم والدعم', p6_p: 'التشغيل التجريبي ومعالجة الملاحظات ولوحات التنفيذ الفعلي، ثم أدلة التشغيل والضمانات والدعم خلال فترة الضمان.',
-      work: 'أعمالنا', f_all: 'الكل', f_3d: 'تصميمات 3D', f_dwg: 'لوحات تنفيذية', f_site: 'مواقع تنفيذية',
+      work: 'أعمالنا', f_all: 'الكل', f_3d: 'تصميمات 3D', f_dwg: 'لوحات تنفيذية', f_site: 'مواقع تنفيذية', f_in: 'التصميم الداخلي', f_ex: 'الواجهات', f_wd: 'الوركينج', f_sd: 'الشوب دروينج', n_imgs: 'صورة',
       refs_h: 'مشاريع مختارة', refs_p: 'أعمال نفّذها فريقنا في الكويت في القطاعات السكنية والإدارية والتعليمية والصحية والتجارية والصناعية والفندقية.',
       f_res: 'سكني', f_com: 'تجاري وإداري', f_pub: 'تعليمي وصحي', f_ind: 'صناعي وفندقي', recent: 'أعمال حديثة', refs_note: 'مراجع المشاريع متاحة عند الطلب.', stats_label: 'أرقام',
-      c_3d: 'تصميم 3D', c_dwg: 'لوحات تنفيذية', c_site: 'تنفيذ موقع',
+      c_3d: 'تصميم 3D', c_dwg: 'لوحات تنفيذية', c_site: 'تنفيذ موقع', c_in: 'تصميم داخلي', c_ex: 'تصميم خارجي', c_wd: 'لوحات تنفيذية', c_sd: 'شوب دروينج',
       o_1: 'التصميم المعماري والداخلي', o_2: 'الحلول الهندسية واللوحات', o_3: 'التنفيذ والإنشاء', o_4: 'أخرى',
       about: 'من نحن', about_h2: 'الدقة مصدر إلهامنا… والاستدامة غايتنا.',
       about_p1: 'مجموعة <b>MKS</b> للاستشارات الهندسية والمقاولات العامة، ومقرها المعادي الجديدة بالقاهرة. نؤمن بأن المشروع الناجح يبدأ بتصميم واضح ويكتمل بتنفيذ دقيق، لذلك نجمع التصميم والهندسة والتنفيذ في فريق واحد.',
@@ -91,10 +91,10 @@
       p4_t: 'Approve materials and mock-ups', p4_p: 'Samples, method statements and full-scale mock-ups are signed off before bulk procurement.',
       p5_t: 'Build under hold points', p5_p: 'Each stage passes inspection before the next starts, with regular progress, quality and safety reports.',
       p6_t: 'Test, hand over, support', p6_p: 'Commissioning, snagging and as-built drawings, then O&M manuals, warranties and support during the defects period.',
-      work: 'Our work', f_all: 'All', f_3d: '3D designs', f_dwg: 'Working drawings', f_site: 'Site execution',
+      work: 'Our work', f_all: 'All', f_3d: '3D designs', f_dwg: 'Working drawings', f_site: 'Site execution', f_in: 'Interior design', f_ex: 'Facades', f_wd: 'Working drawings', f_sd: 'Shop drawings', n_imgs: 'images',
       refs_h: 'Selected projects', refs_p: 'Work our team delivered in Kuwait across residential, administrative, education, healthcare, commercial, industrial and hospitality sectors.',
       f_res: 'Residential', f_com: 'Commercial & offices', f_pub: 'Education & healthcare', f_ind: 'Industrial & hospitality', recent: 'Recent work', refs_note: 'Project references are available on request.', stats_label: 'Key figures',
-      c_3d: '3D design', c_dwg: 'Working drawings', c_site: 'Site execution',
+      c_3d: '3D design', c_dwg: 'Working drawings', c_site: 'Site execution', c_in: 'Interior design', c_ex: 'Exterior design', c_wd: 'Working drawings', c_sd: 'Shop drawings',
       o_1: 'Architectural & interior design', o_2: 'Engineering solutions & drawings', o_3: 'Construction & execution', o_4: 'Other',
       about: 'About us', about_h2: 'Inspired by precision. Built to last.',
       about_p1: '<b>MKS Group</b> is an engineering consultancy and general contracting firm based in New Maadi, Cairo. We believe a successful project starts with a clear design and is delivered through precise execution — so design, engineering and construction work as one team with us.',
@@ -150,6 +150,7 @@
   MKS.lang = lang;
   MKS.t = k => (T[lang][k] ?? k);
   MKS.L = obj => (obj && (obj[lang] ?? obj.ar)) || '';
+  MKS.cover = p => p.images[p.cover || 0] || p.images[0];
   MKS.client = () => LS.get('mks_client') || null;
 
   MKS.wa = (text) => {

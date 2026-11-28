@@ -35,23 +35,20 @@
       <div class="bd"><div class="num">0${i + 1}</div><h3>${t(k + '_t')}</h3><p>${t(k + '_p')}</p>
       <button class="link" type="button" data-cat="${c}">${t('show_projects')}</button></div>
     </div>`).join('');
-  document.querySelectorAll('.svc .link').forEach(b => b.onclick = () => { if (M.projects.length) setCat(b.dataset.cat); document.getElementById('work').scrollIntoView({ behavior: 'smooth' }); });
+  document.querySelectorAll('.svc .link').forEach(b => b.onclick = () => { if (M.projects.length) setCat(cats.includes(b.dataset.cat) ? b.dataset.cat : (b.dataset.cat === '3d' ? 'in' : 'all')); document.getElementById('work').scrollIntoView({ behavior: 'smooth' }); });
 
   // featured (hidden until there are real projects with photos)
   if (!M.projects.length) document.getElementById('featSec').hidden = true;
   else {
   const fp = M.projects.find(p => p.id === s.featured) || M.projects[0];
   document.getElementById('feat').innerHTML = `
-    <div class="im"><img class="para" src="${fp.images[0]}" alt="${L(fp).title}" loading="lazy"></div>
+    <div class="im"><img class="para" src="${M.cover(fp)}" alt="${L(fp).title}" loading="lazy"></div>
     <div class="bd">
       <div class="eyebrow" style="margin:0">${t('featured')}</div>
       <h2>${L(fp).title}</h2>
       <p>${L(fp).desc}</p>
       <div class="kv">
-        <div><span>${t('k_type')}</span><b>${L(fp).type}</b></div>
-        <div><span>${t('k_place')}</span><b>${L(fp).place}</b></div>
-        <div><span>${t('k_area')}</span><b>${fp.area}</b></div>
-        <div><span>${t('k_scope')}</span><b>${fp.scope.map(catLabel).join(' + ')}</b></div>
+        ${[['k_type', L(fp).type], ['k_place', L(fp).place], ['k_area', fp.area], ['k_scope', fp.scope.map(catLabel).join(' + ')]].filter(r => r[1]).map(r => `<div><span>${t(r[0])}</span><b>${r[1]}</b></div>`).join('')}
       </div>
       <a class="btn btn-gold" href="${projUrl(fp.id)}" style="align-self:flex-start">${t('see_project')}</a>
     </div>`;
@@ -61,7 +58,8 @@
   // portfolio + filters
   let cat = 'all';
   const useRefs = !M.projects.length;
-  const cats = useRefs ? ['all', 'res', 'com', 'pub', 'ind'] : ['all', '3d', 'dwg', 'site'];
+  const order = ['in', 'ex', 'wd', 'sd', 'dwg', 'site', '3d'];
+  const cats = useRefs ? ['all', 'res', 'com', 'pub', 'ind'] : ['all', ...order.filter(c => M.projects.some(p => p.cat === c))];
   if (useRefs) {
     document.getElementById('workH').dataset.i = 'refs_h';
     document.getElementById('workP').dataset.i = 'refs_p';
@@ -86,11 +84,14 @@
     }
     const list = M.projects.filter(p => c === 'all' || p.cat === c);
     grid.innerHTML = list.map((p, i) => `
-      <a class="pcard pop" href="${projUrl(p.id)}" style="animation-delay:${i * .08}s">
-        <div class="im"><span class="badge">${catLabel(p.cat)}</span>
-          <img src="${p.images[0]}" alt="${L(p).title}" loading="lazy" style="${p.cat === 'dwg' ? 'background:#F4F2EF' : ''}">
+      <a class="pcard pb pop" href="${projUrl(p.id)}" style="animation-delay:${Math.min(i, 12) * .06}s">
+        <div class="im"><img src="${M.cover(p)}" alt="${L(p).title}" loading="lazy" style="${p.cat === 'dwg' || p.cat === 'wd' || p.cat === 'sd' ? 'background:#F4F2EF' : ''}">
+          <img class="lg" src="img/brand/logo-white.png" alt="" aria-hidden="true">
           <div class="ov"><span>${t('see_project_arrow')}</span></div></div>
-        <div class="bd"><div class="t">${L(p).title}</div><div class="m">${L(p).meta}</div></div>
+        <div class="bd"><span class="no lat">${String(list.filter(x => x.cat === p.cat).indexOf(p) + 1).padStart(2, '0')}</span>
+          <div class="tx"><div class="t">${L(p).title}</div>
+          ${M.lang === 'ar' && p.en ? `<div class="en lat">${p.en.title}</div>` : ''}
+          <div class="m"><span class="tg">${L(p).meta || catLabel(p.cat)}</span><span class="ct">${p.images.length} ${t('n_imgs')}</span></div></div></div>
       </a>`).join('');
   }
   setCat('all');
