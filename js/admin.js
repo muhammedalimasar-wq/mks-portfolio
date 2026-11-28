@@ -4,7 +4,7 @@ const ADMIN = (window.MKS_ADMIN_EMAIL || '').toLowerCase();
 const SDK = 'https://www.gstatic.com/firebasejs/10.12.2/';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const P = Object.fromEntries((window.MKS?.projects || []).map(p => [p.id, p]));
+const P = Object.fromEntries((window.MKS?.projectsBase || window.MKS?.projects || []).map(p => [p.id, p]));
 const pName = id => id ? (P[id]?.ar.title || id) : 'الصفحة الرئيسية';
 const fmt = d => d ? d.toLocaleString('ar-EG', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—';
 const mins = s => s < 60 ? Math.round(s) + ' ث' : Math.round(s / 60) + ' د';
@@ -35,7 +35,7 @@ onAuthStateChanged(auth, async u => {
 });
 
 // tabs
-const titles = { overview: 'المتابعة والمشاهدات', clients: 'لينكات العملاء', messages: 'رسائل التواصل', settings: 'إعدادات الموقع' };
+const titles = { overview: 'المتابعة والمشاهدات', clients: 'لينكات العملاء', messages: 'رسائل التواصل', settings: 'إعدادات الموقع', projects: 'المشاريع' };
 document.querySelectorAll('aside [data-tab]').forEach(b => b.onclick = () => {
   document.querySelectorAll('aside [data-tab]').forEach(x => x.classList.toggle('on', x === b));
   document.querySelectorAll('[data-sec]').forEach(s => s.classList.toggle('hide', s.dataset.sec !== b.dataset.tab));
@@ -58,6 +58,7 @@ async function loadAll() {
   messages = ms.docs.map(d => ({ id: d.id, ...d.data(), t: d.data().ts?.toDate?.() }));
   renderOverview(); renderClients(); renderMessages();
   if (!setLoaded) await loadSettings();
+  if (!pjLoaded) await loadProjects();
 }
 
 function renderOverview() {
@@ -192,3 +193,56 @@ $('#setForm').onsubmit = async e => {
     msg.style.color = '#1F5A33'; msg.textContent = 'تم الحفظ ✓ — التعديلات ظاهرة على الموقع الآن.';
   } catch (err) { msg.style.color = '#B3261E'; msg.textContent = 'تعذر الحفظ: ' + (err.code || err.message); }
 };
+
+// ---------- projects: names, descriptions, cover, visibility (Firestore config/projects) ----------
+const PJ = window.MKS?.projectsBase || [];
+let pjLoaded = false, pjSaved = {}, pjF = 'all';
+async function loadProjects() {
+  try { const d = await getDoc(doc(db, 'config', 'projects')); if (d.exists()) pjSaved = d.data().p || {}; } catch (_) {}
+  pjLoaded = true; renderProjects();
+}
+document.querySelectorAll('#pjFilter button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#pjFilter button').forEach(x => x.classList.toggle('on', x === b)); pjF = b.dataset.f; renderProjects();
+});
+function renderProjects() {
+  const list = PJ.filter(p => pjF === 'all' || p.cat === pjF);
+  $('#pjList').innerHTML = list.map(p => {
+    const o = pjSaved[p.id] || {}, cv = Number.isInteger(o.cover) && o.cover < p.images.length ? o.cover : (p.cover || 0);
+    const no = PJ.filter(x => x.cat === p.cat).indexOf(p) + 1;
+    return `<div class="pj${o.hidden ? ' off' : ''}" data-id="${esc(p.id)}" data-cv="${cv}">
+      <div class="cv"><img src="${esc(p.images[cv])}" alt=""><div class="tl"><span class="no">${String(no).padStart(2, '0')}</span> · ${p.cat === 'in' ? 'تصميم داخلي' : 'واجهات'} · ${p.images.length} صورة</div>
+        <a class="tl" href="project.html?id=${esc(p.id)}" target="_blank">فتح صفحة المشروع ↗</a></div>
+      <div class="fl">
+        <label>الاسم بالعربي<input name="t_ar" maxlength="120" value="${esc(o.t_ar || '')}" placeholder="${esc(p.ar.title)}"></label>
+        <label>الاسم بالإنجليزي<input name="t_en" dir="ltr" maxlength="120" value="${esc(o.t_en || '')}" placeholder="${esc(p.en.title)}"></label>
+        <label>الوصف بالعربي<textarea name="d_ar" maxlength="1200" placeholder="${esc(p.ar.desc)}">${esc(o.d_ar || '')}</textarea></label>
+        <label>الوصف بالإنجليزي<textarea name="d_en" dir="ltr" maxlength="1200" placeholder="${esc(p.en.desc)}">${esc(o.d_en || '')}</textarea></label>
+        <div class="tl full">صورة الكافر — اضغط على الصورة اللي عايزها:</div>
+        <div class="th">${p.images.map((im, i) => `<button type="button" data-i="${i}" class="${i === cv ? 'on' : ''}" aria-label="${i + 1}"><img src="${esc(im)}" alt="" loading="lazy"></button>`).join('')}</div>
+        <div class="act"><button class="btn s" type="button" data-save>حفظ</button>
+          <label class="tl" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" name="hidden" ${o.hidden ? 'checked' : ''}> إخفاء المشروع من الموقع</label>
+          <span class="tl" data-msg></span></div>
+      </div></div>`;
+  }).join('') || '<div class="empty">مفيش مشاريع.</div>';
+  document.querySelectorAll('.pj .th button').forEach(b => b.onclick = () => {
+    const box = b.closest('.pj'); box.dataset.cv = b.dataset.i;
+    box.querySelectorAll('.th button').forEach(x => x.classList.toggle('on', x === b));
+    box.querySelector('.cv img').src = b.querySelector('img').src;
+  });
+  document.querySelectorAll('.pj [data-save]').forEach(b => b.onclick = () => saveProject(b.closest('.pj')));
+}
+async function saveProject(box) {
+  const id = box.dataset.id, msg = box.querySelector('[data-msg]'), o = {};
+  for (const k of ['t_ar', 't_en', 'd_ar', 'd_en']) {
+    const v = box.querySelector(`[name="${k}"]`).value.trim();
+    if (/[<>`]/.test(v)) { msg.style.color = '#B3261E'; msg.textContent = 'النص فيه رموز غير مسموحة (< > `).'; return; }
+    o[k] = v;
+  }
+  o.cover = +box.dataset.cv; o.hidden = box.querySelector('[name="hidden"]').checked;
+  msg.style.color = ''; msg.textContent = 'جارٍ الحفظ…';
+  try {
+    await setDoc(doc(db, 'config', 'projects'), { p: { [id]: o }, updated: serverTimestamp() }, { merge: true });
+    pjSaved[id] = o; box.classList.toggle('off', o.hidden);
+    msg.style.color = '#1F5A33'; msg.textContent = 'تم الحفظ ✓ — ظاهر على الموقع الآن.';
+  } catch (err) { msg.style.color = '#B3261E'; msg.textContent = 'تعذر الحفظ: ' + (err.code || err.message); }
+}

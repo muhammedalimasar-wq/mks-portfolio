@@ -52,6 +52,20 @@ input,select,textarea{padding:10px 12px;border:1px solid #CFC8BF;border-radius:6
 .sets{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 .sets label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut)}
 .sets input{font-size:15px;color:var(--dk)}
+.pj{border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px;display:flex;gap:18px;flex-wrap:wrap}
+.pj.off{opacity:.55}
+.pj .cv{flex:0 0 220px}.pj .cv img{width:220px;aspect-ratio:4/3;object-fit:cover;border-radius:6px;display:block}
+.pj .cv .tl{margin-top:6px}
+.pj .fl{flex:1 1 420px;min-width:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pj .fl label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+.pj .fl textarea{min-height:74px;font:inherit;font-size:14px;resize:vertical}
+.pj .fl .full{grid-column:1/-1}
+.pj .th{grid-column:1/-1;display:flex;gap:6px;overflow-x:auto;padding:4px 0}
+.pj .th button{flex:0 0 auto;padding:0;border:2px solid transparent;border-radius:5px;cursor:pointer;background:none}
+.pj .th button.on{border-color:#C9A35B}
+.pj .th img{width:84px;height:63px;object-fit:cover;border-radius:3px;display:block}
+.pj .act{grid-column:1/-1;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.pj .no{font-family:Archivo,sans-serif;font-weight:700;color:#C9A35B}
 .sets-act{grid-column:1/-1;display:flex;gap:14px;align-items:center}
 </style>
 </head>
@@ -75,6 +89,7 @@ input,select,textarea{padding:10px 12px;border:1px solid #CFC8BF;border-radius:6
     <button type="button" data-tab="overview" class="on">المتابعة والمشاهدات</button>
     <button type="button" data-tab="clients">لينكات العملاء</button>
     <button type="button" data-tab="messages">رسائل التواصل</button>
+    <button type="button" data-tab="projects">المشاريع</button>
     <button type="button" data-tab="settings">إعدادات الموقع</button>
     <a href="index.html" target="_blank" style="color:#C9C3BA;padding:12px 14px;font-size:15px;text-decoration:none">فتح الموقع ↗</a>
     <div class="me"><span id="me"></span><br><button type="button" id="signout" style="all:unset;cursor:pointer;color:#C9A35B;margin-top:6px">تسجيل خروج</button></div>
@@ -108,6 +123,14 @@ input,select,textarea{padding:10px 12px;border:1px solid #CFC8BF;border-radius:6
       <div class="box hide" id="clientDetail"></div>
     </section>
 
+    <section data-sec="projects" class="hide">
+      <div class="box">
+        <div class="row"><h2>مشاريع الموقع</h2><div class="seg" id="pjFilter"><button type="button" data-f="all" class="on">الكل</button><button type="button" data-f="in">التصميم الداخلي</button><button type="button" data-f="ex">الواجهات</button></div></div>
+        <p class="tl" style="margin:-6px 0 18px">عدّل الاسم أو الوصف، واختار صورة الكافر بالضغط عليها، واحفظ. اترك خانة فارغة علشان ترجع للنص الأصلي. التعديل بيظهر على الموقع بعد الحفظ مباشرة.</p>
+        <div id="pjList"></div>
+      </div>
+    </section>
+
     <section data-sec="settings" class="hide">
       <div class="box">
         <div class="row"><h2>بيانات التواصل على الموقع</h2></div>
@@ -134,8 +157,10 @@ input,select,textarea{padding:10px 12px;border:1px solid #CFC8BF;border-radius:6
   </main>
 </div>
 
-<script src="js/data.js?v=mx0yvscy"></script>
-<script src="js/firebase-config.js?v=mx0yvscy"></script>
-<script type="module" src="js/admin.js?v=mx0yvscy"></script>
+<script src="js/data.js?v=mx0zk9ha"></script>
+<script src="js/firebase-config.js?v=mx0zk9ha"></script>
+<script>window.MKS_PAGE = { page: 'admin' };</script>
+<script src="js/projects.js?v=mx0zk9ha"></script>
+<script type="module" src="js/admin.js?v=mx0zk9ha"></script>
 </body>
 </html>

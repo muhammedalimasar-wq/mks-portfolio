@@ -678,4 +678,32 @@
  }
 ];
 P.forEach(function(p){p.scope=p.scope||[];p.sheets=p.sheets||[];p.area=p.area||'';p.year=p.year||'';});
-window.MKS.projects=P;})();
+var M=window.MKS;M.projectsBase=JSON.parse(JSON.stringify(P));
+/* تعديلات لوحة التحكم (Firestore config/projects): الاسم والوصف والكافر والإخفاء. آخر نسخة محفوظة بتتطبق فورًا. */
+var KEY='mks_proj',PID=(window.MKS_FIREBASE||{}).projectId,cached=null;
+var okT=function(v,n){return typeof v==='string'&&v.length<=n&&!/[<>`]/.test(v);};
+function apply(o){
+  if(!o||typeof o!=='object')return P;
+  P.forEach(function(p){var x=o[p.id];if(!x||typeof x!=='object')return;
+    if(okT(x.t_ar,120)&&x.t_ar.trim())p.ar.title=x.t_ar.trim();
+    if(okT(x.t_en,120)&&x.t_en.trim())p.en.title=x.t_en.trim();
+    if(okT(x.d_ar,1200)&&x.d_ar.trim())p.ar.desc=x.d_ar.trim();
+    if(okT(x.d_en,1200)&&x.d_en.trim())p.en.desc=x.d_en.trim();
+    if(Number.isInteger(x.cover)&&x.cover>=0&&x.cover<p.images.length)p.cover=x.cover;
+    p.hidden=x.hidden===true;});
+  return P;
+}
+try{cached=localStorage.getItem(KEY);apply(JSON.parse(cached));}catch(_){}
+M.projects=P.filter(function(p){return !p.hidden;});
+if(!PID||(window.MKS_PAGE||{}).page==='admin')return;
+function val(f){if(!f)return;if('stringValue' in f)return f.stringValue;if('integerValue' in f)return +f.integerValue;if('booleanValue' in f)return f.booleanValue;}
+fetch('https://firestore.googleapis.com/v1/projects/'+PID+'/databases/(default)/documents/config/projects')
+  .then(function(r){return r.ok?r.json():null;})
+  .then(function(j){
+    var m=j&&j.fields&&j.fields.p&&j.fields.p.mapValue&&j.fields.p.mapValue.fields;if(!m)return;
+    var o={};Object.keys(m).forEach(function(id){var f=(m[id].mapValue||{}).fields||{},x={};Object.keys(f).forEach(function(k){x[k]=val(f[k]);});o[id]=x;});
+    var s=JSON.stringify(o);if(s===cached)return;
+    try{localStorage.setItem(KEY,s);var n=+sessionStorage.getItem('mks_rlp')||0;if(n>1)return;sessionStorage.setItem('mks_rlp',n+1);}catch(_){return;}
+    location.reload();
+  }).catch(function(){});
+})();

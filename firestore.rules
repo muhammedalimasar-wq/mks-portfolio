@@ -43,6 +43,9 @@ service cloud.firestore {
     // public site settings: anyone can read, only the admin can edit
     match /config/{id} {
       allow read: if true;
+      allow write: if isAdmin() && id == 'projects'
+                   && request.resource.data.keys().hasOnly(['p','updated'])
+                   && request.resource.data.p is map && request.resource.data.p.size() <= 300;
       allow write: if isAdmin() && id == 'site'
                    && request.resource.data.keys().hasOnly(['phone','whatsapp','email','addr_ar','addr_en','mapsLink','mapsEmbedQuery','facebook','instagram','linkedin','updated'])
                    && str(request.resource.data.get('phone', null), 300) && str(request.resource.data.get('whatsapp', null), 300)
