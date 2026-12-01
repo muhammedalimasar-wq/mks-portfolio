@@ -737,7 +737,7 @@
    "img/w/sd-02/04.jpg",
    "img/w/sd-02/05.jpg"
   ],
-  "drive": "https://1drv.ms/b/c/3D3C4EAF8052A39E/ARa7X8ReexhHtYfqdbt_taA?e=u6bQVb",
+  "drive": "https://1drv.ms/b/c/3d3c4eaf8052a39e/IQAWu1_EXnsYR7WH6nW7f7WgAfee0L_3kodibJ7qZ1jcsVU?e=HHZZDH",
   "status": {
    "ar": "جاري — مُصدر للتنفيذ (IFC)",
    "en": "Ongoing — Issued for Construction (IFC)"
@@ -934,7 +934,7 @@
    "img/w/sd-06/04.jpg",
    "img/w/sd-06/05.jpg"
   ],
-  "drive": "",
+  "drive": "https://1drv.ms/b/c/3d3c4eaf8052a39e/IQCxQuODlHS-RYT_JOJrKhL2AS2IefJ9wLo4uoDqBCGe4uo?e=DY6Azb",
   "status": {
    "ar": "جاري — مُصدر للتنفيذ (IFC)",
    "en": "Ongoing — Issued for Construction (IFC)"
