@@ -69,21 +69,22 @@ function renderOverview() {
   const vw = events.filter(e => e.type === 'viewer').length;
   const durs = events.filter(e => e.type === 'leave').map(e => e.dur || 0);
   const avg = durs.length ? durs.reduce((a, b) => a + b, 0) / durs.length : 0;
-  $('#kpis').innerHTML = [['زيارات الموقع', views.length], ['زوار مختلفين', uniq], ['مشاهدات المشاريع', pv], ['فتح عارض اللوحات', vw], ['ضغطات واتساب', wa], ['متوسط مدة الزيارة', mins(avg)]]
+  $('#kpis').innerHTML = [['زيارات الموقع', views.length], ['زوار مختلفين', uniq], ['مشاهدات المشاريع', pv], ['فتح عارض اللوحات', vw], ['ضغطات واتساب', wa], ['فتح المشروع كامل (Drive)', events.filter(e => e.type === 'drive').length], ['متوسط مدة الزيارة', mins(avg)]]
     .map(([k, v]) => `<div class="kpi"><span>${k}</span><b>${v}</b></div>`).join('');
 
   const by = {};
   events.forEach(e => {
     if (!e.project) return;
-    const r = by[e.project] || (by[e.project] = { v: 0, u: new Set(), viewer: 0, sheet: 0, wa: 0 });
+    const r = by[e.project] || (by[e.project] = { v: 0, u: new Set(), viewer: 0, sheet: 0, wa: 0, drive: 0 });
     if (e.type === 'view') { r.v++; r.u.add(e.vid); }
     if (e.type === 'viewer') r.viewer++;
     if (e.type === 'sheet') r.sheet++;
     if (e.type === 'wa') r.wa++;
+    if (e.type === 'drive') r.drive++;
   });
   const rows = Object.entries(by).sort((a, b) => b[1].v - a[1].v);
-  $('#topProjects').innerHTML = rows.length ? `<table><thead><tr><th>المشروع</th><th>المشاهدات</th><th>زوار مختلفين</th><th>فتح اللوحات</th><th>لوحات اتشافت</th><th>واتساب</th></tr></thead><tbody>
-    ${rows.map(([id, r]) => `<tr><td>${esc(pName(id))}</td><td>${r.v}</td><td>${r.u.size}</td><td>${r.viewer}</td><td>${r.sheet}</td><td>${r.wa}</td></tr>`).join('')}</tbody></table>`
+  $('#topProjects').innerHTML = rows.length ? `<table><thead><tr><th>المشروع</th><th>المشاهدات</th><th>زوار مختلفين</th><th>فتح اللوحات</th><th>لوحات اتشافت</th><th>واتساب</th><th>فتح Drive</th></tr></thead><tbody>
+    ${rows.map(([id, r]) => `<tr><td>${esc(pName(id))}</td><td>${r.v}</td><td>${r.u.size}</td><td>${r.viewer}</td><td>${r.sheet}</td><td>${r.wa}</td><td>${r.drive}</td></tr>`).join('')}</tbody></table>`
     : '<div class="empty">لسه مفيش مشاهدات في الفترة دي.</div>';
 
   const rec = events.filter(e => e.type === 'view').slice(0, 40);
@@ -126,7 +127,7 @@ function showClient(code) {
   const c = clients.find(x => x.code === code), s = clientStats(code), box = $('#clientDetail');
   box.classList.remove('hide');
   const tl = s.ev.slice().reverse().map(e => {
-    const what = { view: 'فتح ' + pName(e.project), leave: 'خرج بعد ' + mins(e.dur || 0), sheet: 'شاف لوحة ' + (e.sheet || ''), viewer: 'فتح عارض اللوحات — ' + pName(e.project), wa: 'ضغط واتساب', msg: 'بعت رسالة' }[e.type] || e.type;
+    const what = { view: 'فتح ' + pName(e.project), leave: 'خرج بعد ' + mins(e.dur || 0), sheet: 'شاف لوحة ' + (e.sheet || ''), viewer: 'فتح عارض اللوحات — ' + pName(e.project), wa: 'ضغط واتساب', drive: 'فتح المشروع كامل على Drive — ' + pName(e.project), msg: 'بعت رسالة' }[e.type] || e.type;
     return `<tr><td>${fmt(e.t)}</td><td>${esc(what)}</td></tr>`;
   }).join('');
   box.innerHTML = `<div class="row"><h2>${esc(c.name)} — <span class="lat">${esc(code)}</span></h2><button class="btn l s" type="button" id="closeDetail">إغلاق</button></div>
@@ -210,13 +211,16 @@ function renderProjects() {
     const o = pjSaved[p.id] || {}, cv = Number.isInteger(o.cover) && o.cover < p.images.length ? o.cover : (p.cover || 0);
     const no = PJ.filter(x => x.cat === p.cat).indexOf(p) + 1;
     return `<div class="pj${o.hidden ? ' off' : ''}" data-id="${esc(p.id)}" data-cv="${cv}">
-      <div class="cv"><img src="${esc(p.images[cv])}" alt=""><div class="tl"><span class="no">${String(no).padStart(2, '0')}</span> · ${p.cat === 'in' ? 'تصميم داخلي' : 'واجهات'} · ${p.images.length} صورة</div>
-        <a class="tl" href="project.html?id=${esc(p.id)}" target="_blank">فتح صفحة المشروع ↗</a></div>
+      <div class="cv"><img src="${esc(p.images[cv])}" alt=""><div class="tl"><span class="no">${String(no).padStart(2, '0')}</span> · ${({ in: 'تصميم داخلي', ex: 'واجهات', sd: 'شوب دروينج', wd: 'وركينج' }[p.cat] || p.cat)} · ${p.images.length} صورة</div>
+        <a class="tl" href="project.html?id=${esc(p.id)}" target="_blank">فتح صفحة المشروع ↗</a>${p.cat === 'sd' ? '<div class="tl">للعميل: اكتب - علشان تخفي اسمه</div>' : ''}</div>
       <div class="fl">
         <label>الاسم بالعربي<input name="t_ar" maxlength="120" value="${esc(o.t_ar || '')}" placeholder="${esc(p.ar.title)}"></label>
         <label>الاسم بالإنجليزي<input name="t_en" dir="ltr" maxlength="120" value="${esc(o.t_en || '')}" placeholder="${esc(p.en.title)}"></label>
         <label>الوصف بالعربي<textarea name="d_ar" maxlength="1200" placeholder="${esc(p.ar.desc)}">${esc(o.d_ar || '')}</textarea></label>
         <label>الوصف بالإنجليزي<textarea name="d_en" dir="ltr" maxlength="1200" placeholder="${esc(p.en.desc)}">${esc(o.d_en || '')}</textarea></label>
+        ${p.cat === 'sd' ? `<label>العميل بالعربي<input name="c_ar" maxlength="120" value="${esc(o.c_ar || '')}" placeholder="${esc(p.ar.client || '—')}"></label>
+        <label>العميل بالإنجليزي<input name="c_en" dir="ltr" maxlength="120" value="${esc(o.c_en || '')}" placeholder="${esc(p.en.client || '—')}"></label>` : ''}
+        <label class="full">لينك Google Drive للمشروع كامل (يظهر للعملاء اللي جايين من لينك العميل بس)<input name="drive" dir="ltr" maxlength="400" value="${esc(o.drive || '')}" placeholder="https://drive.google.com/drive/folders/..."></label>
         <div class="tl full">صورة الكافر — اضغط على الصورة اللي عايزها:</div>
         <div class="th">${p.images.map((im, i) => `<button type="button" data-i="${i}" class="${i === cv ? 'on' : ''}" aria-label="${i + 1}"><img src="${esc(im)}" alt="" loading="lazy"></button>`).join('')}</div>
         <div class="act"><button class="btn s" type="button" data-save>حفظ</button>
@@ -233,8 +237,10 @@ function renderProjects() {
 }
 async function saveProject(box) {
   const id = box.dataset.id, msg = box.querySelector('[data-msg]'), o = {};
-  for (const k of ['t_ar', 't_en', 'd_ar', 'd_en']) {
-    const v = box.querySelector(`[name="${k}"]`).value.trim();
+  for (const k of ['t_ar', 't_en', 'd_ar', 'd_en', 'c_ar', 'c_en', 'drive']) {
+    const el = box.querySelector(`[name="${k}"]`); if (!el) continue;
+    const v = el.value.trim();
+    if (k === 'drive' && v && !/^https:\/\/(drive|docs)\.google\.com\/[^\s<>"'`]{1,400}$/.test(v)) { msg.style.color = '#B3261E'; msg.textContent = 'لينك Drive لازم يبدأ بـ https://drive.google.com/'; el.focus(); return; }
     if (/[<>`]/.test(v)) { msg.style.color = '#B3261E'; msg.textContent = 'النص فيه رموز غير مسموحة (< > `).'; return; }
     o[k] = v;
   }
@@ -244,5 +250,6 @@ async function saveProject(box) {
     await setDoc(doc(db, 'config', 'projects'), { p: { [id]: o }, updated: serverTimestamp() }, { merge: true });
     pjSaved[id] = o; box.classList.toggle('off', o.hidden);
     msg.style.color = '#1F5A33'; msg.textContent = 'تم الحفظ ✓ — ظاهر على الموقع الآن.';
+    try { localStorage.removeItem('mks_proj'); } catch (_) {}
   } catch (err) { msg.style.color = '#B3261E'; msg.textContent = 'تعذر الحفظ: ' + (err.code || err.message); }
 }

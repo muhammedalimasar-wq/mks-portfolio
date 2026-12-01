@@ -284,3 +284,7 @@ body{overflow-x:clip}
 .pcard.pb .m{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:7px;font-size:12px}
 .pcard.pb .tg{color:var(--gold);border:1px solid rgba(201,163,91,.5);border-radius:20px;padding:2px 10px}
 .pcard.pb .ct{color:var(--mut2)}
+
+/* full project (Google Drive) box */
+.full-box{margin-top:36px;padding:22px 24px;border:1px solid rgba(201,163,91,.55);border-radius:var(--r);background:rgba(201,163,91,.07);display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.full-box b{font-size:18px;color:var(--gold)}.full-box p{margin:6px 0 0;font-size:14px;color:var(--mut2)}

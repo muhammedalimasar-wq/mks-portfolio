@@ -675,9 +675,357 @@
    "desc": "Facade design for a residential building with balconies and retail at ground level.",
    "meta": "Facades · Residential"
   }
+ },
+ {
+  "id": "sd-01",
+  "cat": "sd",
+  "cover": 0,
+  "images": [
+   "img/w/sd-01/01.jpg",
+   "img/w/sd-01/02.jpg"
+  ],
+  "drive": "",
+  "status": {
+   "ar": "جاري — مُصدر للتنفيذ (IFC)",
+   "en": "Ongoing — Issued for Construction (IFC)"
+  },
+  "ar": {
+   "title": "Seven Garden Hotel",
+   "type": "فندق",
+   "place": "الطائف، السعودية",
+   "client": "",
+   "scale": "",
+   "work": [
+    "نمذجة BIM متعددة التخصصات",
+    "BIM معماري",
+    "BIM إنشائي",
+    "تنسيق MEP BIM",
+    "كشف وحل التعارضات",
+    "لوحات تنفيذية وهندسية",
+    "نموذج BIM نهائي منسق"
+   ],
+   "desc": "مشروع فندقي في الطائف تم تنفيذه بالكامل بنظام BIM منسق لكل التخصصات: المعماري والإنشائي والكهروميكانيكال (MEP)، مع كشف وحل التعارضات وإعداد اللوحات الهندسية والتنفيذية من النموذج النهائي.",
+   "meta": "شوب دروينج · فندق"
+  },
+  "en": {
+   "title": "Seven Garden Hotel",
+   "type": "Hotel",
+   "place": "Taif, Saudi Arabia",
+   "client": "",
+   "scale": "",
+   "work": [
+    "Multidisciplinary BIM Modeling",
+    "Architectural BIM",
+    "Structural BIM",
+    "MEP BIM Coordination",
+    "Clash Detection & Resolution",
+    "Construction & Engineering Drawings",
+    "Final Coordinated BIM Model"
+   ],
+   "desc": "A fully coordinated BIM hotel project in Taif covering Architectural, Structural and MEP disciplines, including clash detection and resolution and the full set of coordinated engineering and construction drawings.",
+   "meta": "Shop drawings · Hotel"
+  }
+ },
+ {
+  "id": "sd-02",
+  "cat": "sd",
+  "cover": 0,
+  "images": [
+   "img/w/sd-02/01.jpg",
+   "img/w/sd-02/02.jpg",
+   "img/w/sd-02/03.jpg",
+   "img/w/sd-02/04.jpg",
+   "img/w/sd-02/05.jpg"
+  ],
+  "drive": "",
+  "status": {
+   "ar": "جاري — مُصدر للتنفيذ (IFC)",
+   "en": "Ongoing — Issued for Construction (IFC)"
+  },
+  "ar": {
+   "title": "Borouj Al Masiyah Hotel",
+   "type": "فندق — برج عالي",
+   "place": "مكة المكرمة، السعودية",
+   "client": "",
+   "scale": "بدروم + أرضي + 2 بوديوم + 14 دور",
+   "work": [
+    "نمذجة BIM متعددة التخصصات",
+    "BIM معماري",
+    "BIM إنشائي",
+    "تنسيق MEP BIM",
+    "كشف وحل التعارضات",
+    "لوحات تنفيذية وهندسية",
+    "نموذج BIM نهائي منسق"
+   ],
+   "desc": "برج فندقي في مكة المكرمة بنظام BIM منسق لكل التخصصات، شامل تطوير النماذج والتنسيق الكامل بين التخصصات وكشف التعارضات وإعداد اللوحات الهندسية والتنفيذية.",
+   "meta": "شوب دروينج · فندق — برج عالي"
+  },
+  "en": {
+   "title": "Borouj Al Masiyah Hotel",
+   "type": "Hotel — High-rise tower",
+   "place": "Makkah, Saudi Arabia",
+   "client": "",
+   "scale": "B1 + Ground + 2 Podium Levels + 14 Floors",
+   "work": [
+    "Multidisciplinary BIM Modeling",
+    "Architectural BIM",
+    "Structural BIM",
+    "MEP BIM Coordination",
+    "Clash Detection & Resolution",
+    "Construction & Engineering Drawings",
+    "Final Coordinated BIM Model"
+   ],
+   "desc": "A hotel tower in Makkah delivered through a fully coordinated multidisciplinary BIM workflow, with clash detection and the complete set of engineering and construction drawings.",
+   "meta": "Shop drawings · Hotel — High-rise tower"
+  }
+ },
+ {
+  "id": "sd-03",
+  "cat": "sd",
+  "cover": 0,
+  "images": [
+   "img/w/sd-03/01.jpg",
+   "img/w/sd-03/02.jpg",
+   "img/w/sd-03/03.jpg",
+   "img/w/sd-03/04.jpg",
+   "img/w/sd-03/05.jpg"
+  ],
+  "drive": "",
+  "status": {
+   "ar": "جاري — مُصدر للتنفيذ (IFC)",
+   "en": "Ongoing — Issued for Construction (IFC)"
+  },
+  "ar": {
+   "title": "M Tower Residence",
+   "type": "برج سكني",
+   "place": "الرياض، السعودية",
+   "client": "ALMOTAZ GROUP",
+   "scale": "3 بدروم + أرضي + 14 دور — ارتفاع حوالي 62.85 م",
+   "work": [
+    "نمذجة BIM متعددة التخصصات",
+    "BIM معماري",
+    "BIM إنشائي",
+    "تنسيق MEP BIM",
+    "كشف وحل التعارضات",
+    "لوحات تنفيذية وهندسية",
+    "نموذج BIM نهائي منسق"
+   ],
+   "desc": "برج سكني في الرياض بنظام BIM يغطي كل التخصصات الرئيسية: المعماري والإنشائي والكهروميكانيكال، مع التنسيق وكشف التعارضات وإعداد اللوحات التنفيذية.",
+   "meta": "شوب دروينج · برج سكني"
+  },
+  "en": {
+   "title": "M Tower Residence",
+   "type": "Residential tower",
+   "place": "Riyadh, Saudi Arabia",
+   "client": "ALMOTAZ GROUP",
+   "scale": "B3 + Ground + 14 Floors — approx. 62.85 m",
+   "work": [
+    "Multidisciplinary BIM Modeling",
+    "Architectural BIM",
+    "Structural BIM",
+    "MEP BIM Coordination",
+    "Clash Detection & Resolution",
+    "Construction & Engineering Drawings",
+    "Final Coordinated BIM Model"
+   ],
+   "desc": "A residential tower in Riyadh with a BIM workflow covering Architecture, Structure and MEP, including coordination, clash detection and construction documentation.",
+   "meta": "Shop drawings · Residential tower"
+  }
+ },
+ {
+  "id": "sd-04",
+  "cat": "sd",
+  "cover": 0,
+  "images": [
+   "img/w/sd-04/01.jpg",
+   "img/w/sd-04/02.jpg",
+   "img/w/sd-04/03.jpg",
+   "img/w/sd-04/04.jpg",
+   "img/w/sd-04/05.jpg",
+   "img/w/sd-04/06.jpg"
+  ],
+  "drive": "",
+  "status": {
+   "ar": "جاري — مُصدر للتنفيذ (IFC)",
+   "en": "Ongoing — Issued for Construction (IFC)"
+  },
+  "ar": {
+   "title": "Waada — Altura 2",
+   "type": "برج سكني",
+   "place": "دبي ساوث، الإمارات",
+   "client": "BT Properties",
+   "scale": "بدروم + أرضي + 2 بوديوم + 28 دور — ارتفاع حوالي 112.55 م",
+   "work": [
+    "نمذجة BIM معمارية",
+    "توثيق Revit",
+    "تنسيق Navisworks"
+   ],
+   "desc": "برج سكني عالي في دبي ساوث: نمذجة BIM معمارية وتوثيق كامل على Revit وتنسيق على Navisworks.",
+   "meta": "شوب دروينج · برج سكني"
+  },
+  "en": {
+   "title": "Waada — Altura 2",
+   "type": "Residential tower",
+   "place": "Dubai South, UAE",
+   "client": "BT Properties",
+   "scale": "B1 + Ground + 2 Podium Levels + 28 Floors — approx. 112.55 m",
+   "work": [
+    "Architectural BIM Modeling",
+    "Revit Documentation",
+    "Navisworks Coordination"
+   ],
+   "desc": "A high-rise residential tower in Dubai South: architectural BIM modeling, full Revit documentation and Navisworks coordination.",
+   "meta": "Shop drawings · Residential tower"
+  }
+ },
+ {
+  "id": "sd-05",
+  "cat": "sd",
+  "cover": 0,
+  "images": [
+   "img/w/sd-05/01.jpg"
+  ],
+  "drive": "",
+  "status": {
+   "ar": "مكتمل",
+   "en": "Completed"
+  },
+  "ar": {
+   "title": "Islamic Circle of North America",
+   "type": "مبنى ديني وخدمي",
+   "place": "كندا",
+   "client": "سري",
+   "scale": "",
+   "work": [
+    "تصميم معماري كامل",
+    "نمذجة وتطوير BIM",
+    "تصميم وتطوير الواجهات",
+    "التوافق مع الأكواد الكندية",
+    "لوحات تنفيذية تفصيلية"
+   ],
+   "desc": "مشروع لمكتب معماري كندي، اتصمم بالكامل طبقًا للأكواد والمعايير الكندية: التصميم المعماري وتصميم الواجهات ونمذجة BIM وإعداد مستندات ولوحات التنفيذ التفصيلية.",
+   "meta": "شوب دروينج · مبنى ديني وخدمي"
+  },
+  "en": {
+   "title": "Islamic Circle of North America",
+   "type": "Religious & community building",
+   "place": "Canada",
+   "client": "Confidential",
+   "scale": "",
+   "work": [
+    "Full Architectural Design",
+    "BIM Modeling & Development",
+    "Façade Design & Development",
+    "Canadian Codes Compliance",
+    "Detailed Execution Drawings"
+   ],
+   "desc": "Developed for a Canadian architectural office in full compliance with Canadian codes: architectural and façade design, BIM modeling and coordination, and detailed construction documentation.",
+   "meta": "Shop drawings · Religious & community building"
+  }
+ },
+ {
+  "id": "sd-06",
+  "cat": "sd",
+  "cover": 0,
+  "images": [
+   "img/w/sd-06/01.jpg",
+   "img/w/sd-06/02.jpg",
+   "img/w/sd-06/03.jpg",
+   "img/w/sd-06/04.jpg",
+   "img/w/sd-06/05.jpg"
+  ],
+  "drive": "",
+  "status": {
+   "ar": "جاري — مُصدر للتنفيذ (IFC)",
+   "en": "Ongoing — Issued for Construction (IFC)"
+  },
+  "ar": {
+   "title": "Danube Project Commercial Complex — Al Amir Fawwaz",
+   "type": "مجمع تجاري",
+   "place": "جدة، السعودية",
+   "client": "ALMOTAZ GROUP - Bin Dawood Holding",
+   "scale": "",
+   "work": [
+    "نمذجة BIM متعددة التخصصات",
+    "BIM معماري",
+    "BIM إنشائي",
+    "تنسيق MEP BIM",
+    "كشف وحل التعارضات",
+    "لوحات تنفيذية وهندسية",
+    "نموذج BIM نهائي منسق"
+   ],
+   "desc": "مجمع تجاري في جدة بنظام BIM يغطي كل التخصصات الرئيسية، مع التنسيق الكامل وكشف التعارضات وإعداد اللوحات الهندسية والتنفيذية.",
+   "meta": "شوب دروينج · مجمع تجاري"
+  },
+  "en": {
+   "title": "Danube Project Commercial Complex — Al Amir Fawwaz",
+   "type": "Commercial complex",
+   "place": "Jeddah, Saudi Arabia",
+   "client": "ALMOTAZ GROUP - Bin Dawood Holding",
+   "scale": "",
+   "work": [
+    "Multidisciplinary BIM Modeling",
+    "Architectural BIM",
+    "Structural BIM",
+    "MEP BIM Coordination",
+    "Clash Detection & Resolution",
+    "Construction & Engineering Drawings",
+    "Final Coordinated BIM Model"
+   ],
+   "desc": "A commercial complex in Jeddah with a BIM workflow covering all major disciplines, full coordination, clash detection and construction drawings.",
+   "meta": "Shop drawings · Commercial complex"
+  }
+ },
+ {
+  "id": "sd-07",
+  "cat": "sd",
+  "cover": 0,
+  "images": [
+   "img/w/sd-07/01.jpg",
+   "img/w/sd-07/02.jpg",
+   "img/w/sd-07/03.jpg",
+   "img/w/sd-07/04.jpg",
+   "img/w/sd-07/05.jpg",
+   "img/w/sd-07/06.jpg",
+   "img/w/sd-07/07.jpg",
+   "img/w/sd-07/08.jpg"
+  ],
+  "drive": "",
+  "status": {
+   "ar": "مكتمل",
+   "en": "Completed"
+  },
+  "ar": {
+   "title": "Al Kandarah Commercial Complex",
+   "type": "مجمع تجاري",
+   "place": "جدة، السعودية",
+   "client": "Al-Hanaki Group",
+   "scale": "11 مبنى تجاري — مساحة الموقع حوالي 43,800 م² — 594 موقف — 66 وحدة تجارية بميزانين",
+   "work": [
+    "نمذجة BIM معمارية",
+    "توثيق Revit",
+    "تنسيق Navisworks"
+   ],
+   "desc": "مجمع تجاري من 11 مبنى في جدة: نمذجة BIM معمارية وتوثيق Revit وتنسيق Navisworks.",
+   "meta": "شوب دروينج · مجمع تجاري"
+  },
+  "en": {
+   "title": "Al Kandarah Commercial Complex",
+   "type": "Commercial complex",
+   "place": "Jeddah, Saudi Arabia",
+   "client": "Al-Hanaki Group",
+   "scale": "11 Commercial Buildings — approx. 43,800 m² site — 594 parking spaces — 66 mezzanine retail units",
+   "work": [
+    "Architectural BIM Modeling",
+    "Revit Documentation",
+    "Navisworks Coordination"
+   ],
+   "desc": "An 11-building commercial complex in Jeddah: architectural BIM modeling, Revit documentation and Navisworks coordination.",
+   "meta": "Shop drawings · Commercial complex"
+  }
  }
 ];
-P.forEach(function(p){p.scope=p.scope||[];p.sheets=p.sheets||[];p.area=p.area||'';p.year=p.year||'';});
+P.forEach(function(p){p.scope=p.scope||[];p.sheets=p.sheets||[];p.area=p.area||'';p.year=p.year||'';p.drive=p.drive||'';});
 var M=window.MKS;M.projectsBase=JSON.parse(JSON.stringify(P));
 /* تعديلات لوحة التحكم (Firestore config/projects): الاسم والوصف والكافر والإخفاء. آخر نسخة محفوظة بتتطبق فورًا. */
 var KEY='mks_proj',PID=(window.MKS_FIREBASE||{}).projectId,cached=null;
@@ -690,6 +1038,9 @@ function apply(o){
     if(okT(x.d_ar,1200)&&x.d_ar.trim())p.ar.desc=x.d_ar.trim();
     if(okT(x.d_en,1200)&&x.d_en.trim())p.en.desc=x.d_en.trim();
     if(Number.isInteger(x.cover)&&x.cover>=0&&x.cover<p.images.length)p.cover=x.cover;
+    if(typeof x.drive==='string'&&(x.drive===''||/^https:\/\/(drive|docs)\.google\.com\/[^\s<>"'`]{1,400}$/.test(x.drive)))p.drive=x.drive;
+    if(okT(x.c_ar,120))p.ar.client=x.c_ar.trim()==='-'?'':(x.c_ar.trim()||p.ar.client);
+    if(okT(x.c_en,120))p.en.client=x.c_en.trim()==='-'?'':(x.c_en.trim()||p.en.client);
     p.hidden=x.hidden===true;});
   return P;
 }

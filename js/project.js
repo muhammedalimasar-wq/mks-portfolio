@@ -25,7 +25,7 @@
       ${p.test ? `<div style="margin-top:10px;font-size:13px;color:var(--mut2)">${t('test_note')}</div>` : ''}</div>
       <a class="btn btn-gold" id="pWa" href="${M.wa(waText)}" ${M.site.whatsapp ? 'target="_blank" rel="noopener"' : ''}>${t('want_like')}</a>
     </div>
-    <div class="gal-main fu" id="galMain"><img id="galImg" src="${p.images[c0]}" alt="${P.title}" style="${p.cat === 'dwg' ? 'object-fit:contain;background:#F4F2EF' : ''}"></div>
+    <div class="gal-main fu" id="galMain"><img id="galImg" src="${p.images[c0]}" alt="${P.title}" style="${['dwg', 'sd', 'wd'].includes(p.cat) ? 'object-fit:contain;background:#F4F2EF' : ''}"></div>
     <div class="gal-thumbs" id="galThumbs">
       ${p.images.map((im, i) => `<button type="button" class="${i === c0 ? 'on' : ''}" data-g="${i}" aria-label="${i + 1}"><img src="${im}" alt="" loading="lazy"></button>`).join('')}
     </div>
@@ -33,13 +33,17 @@
     <div class="p-body">
       <div style="flex:2 1 520px;min-width:0" class="rv">
         <h2>${t('about_proj')}</h2><p>${P.desc}</p>
-        ${p.scope.length ? `<h2 style="margin-top:36px">${t('scope')}</h2>
-        <div class="chips">${p.scope.map(s => `<span>${cat(s)}</span>`).join('')}</div>` : ''}
+        ${p.scope.length || (P.work || []).length ? `<h2 style="margin-top:36px">${t('scope')}</h2>
+        <div class="chips">${p.scope.map(s => `<span>${cat(s)}</span>`).join('')}${(P.work || []).map(s => `<span>${s}</span>`).join('')}</div>` : ''}
+        ${p.drive ? (M.client() ? `<div class="full-box"><div><b>${t('full_h')}</b><p>${t('full_p')}</p></div>
+          <a class="btn btn-gold" id="pDrive" href="${p.drive}" target="_blank" rel="noopener">${t('full_btn')} ↗</a></div>`
+          : `<div class="full-box"><div><b>${t('full_h')}</b><p>${t('full_ask')}</p></div>
+          <a class="btn btn-gold" id="pFull" href="${M.wa((M.lang === 'ar' ? 'أريد الاطلاع على المشروع كامل: ' : 'I would like to see the full project: ') + P.title)}" ${M.site.whatsapp ? 'target="_blank" rel="noopener"' : ''}>${t('full_req')}</a></div>`) : ''}
       </div>
       <aside class="side rv">
         <h2>${t('data')}</h2>
         <dl>
-          ${[['k_type', P.type], ['k_place', P.place], ['k_area', p.area], ['k_year', p.year], ['k_status', L(p.status)], ['n_imgs', p.images.length]].filter(r => r[1]).map(r => `<dt>${r[0] === 'n_imgs' ? (M.lang === 'ar' ? 'عدد الصور' : 'Images') : t(r[0])}</dt><dd>${r[1]}</dd>`).join('')}
+          ${[['k_type', P.type], ['k_client', P.client], ['k_place', P.place], ['k_scale', P.scale], ['k_area', p.area], ['k_year', p.year], ['k_status', L(p.status)], ['n_imgs', p.images.length]].filter(r => r[1]).map(r => `<dt>${r[0] === 'n_imgs' ? (M.lang === 'ar' ? 'عدد الصور' : 'Images') : t(r[0])}</dt><dd>${r[1]}</dd>`).join('')}
         </dl>
       </aside>
     </div>
@@ -64,6 +68,8 @@
   `;
 
   document.getElementById('pWa').addEventListener('click', () => mksTrack('wa', { from: 'project' }));
+  const pDrive = document.getElementById('pDrive'); if (pDrive) pDrive.addEventListener('click', () => mksTrack('drive', { from: 'project' }));
+  const pFull = document.getElementById('pFull'); if (pFull) pFull.addEventListener('click', () => mksTrack('wa', { from: 'full' }));
 
   // gallery
   const gImg = document.getElementById('galImg');

@@ -16,7 +16,7 @@ service cloud.firestore {
       allow update: if false;
       allow create: if request.resource.data.keys().hasOnly(
                          ['type','page','project','client','vid','sid','lang','mobile','ref','ts','sheet','from','dur'])
-                    && request.resource.data.type in ['view','leave','sheet','viewer','wa','msg']
+                    && request.resource.data.type in ['view','leave','sheet','viewer','wa','msg','drive']
                     && request.resource.data.ts == request.time
                     && str(request.resource.data.page, 20)
                     && str(request.resource.data.project, 40)
