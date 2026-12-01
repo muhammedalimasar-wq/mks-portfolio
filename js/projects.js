@@ -737,7 +737,7 @@
    "img/w/sd-02/04.jpg",
    "img/w/sd-02/05.jpg"
   ],
-  "drive": "",
+  "drive": "https://1drv.ms/b/c/3D3C4EAF8052A39E/ARa7X8ReexhHtYfqdbt_taA?e=u6bQVb",
   "status": {
    "ar": "جاري — مُصدر للتنفيذ (IFC)",
    "en": "Ongoing — Issued for Construction (IFC)"
@@ -1038,7 +1038,7 @@ function apply(o){
     if(okT(x.d_ar,1200)&&x.d_ar.trim())p.ar.desc=x.d_ar.trim();
     if(okT(x.d_en,1200)&&x.d_en.trim())p.en.desc=x.d_en.trim();
     if(Number.isInteger(x.cover)&&x.cover>=0&&x.cover<p.images.length)p.cover=x.cover;
-    if(typeof x.drive==='string'&&(x.drive===''||/^https:\/\/(drive|docs)\.google\.com\/[^\s<>"'`]{1,400}$/.test(x.drive)))p.drive=x.drive;
+    if(typeof x.drive==='string'&&(x.drive===''||/^https:\/\/((drive|docs)\.google\.com|1drv\.ms|onedrive\.live\.com|[a-z0-9-]+\.sharepoint\.com)\/[^\s<>"'`]{1,400}$/.test(x.drive)))p.drive=x.drive;
     if(okT(x.c_ar,120))p.ar.client=x.c_ar.trim()==='-'?'':(x.c_ar.trim()||p.ar.client);
     if(okT(x.c_en,120))p.en.client=x.c_en.trim()==='-'?'':(x.c_en.trim()||p.en.client);
     p.hidden=x.hidden===true;});

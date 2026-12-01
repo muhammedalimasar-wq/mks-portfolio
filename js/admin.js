@@ -220,7 +220,7 @@ function renderProjects() {
         <label>الوصف بالإنجليزي<textarea name="d_en" dir="ltr" maxlength="1200" placeholder="${esc(p.en.desc)}">${esc(o.d_en || '')}</textarea></label>
         ${p.cat === 'sd' ? `<label>العميل بالعربي<input name="c_ar" maxlength="120" value="${esc(o.c_ar || '')}" placeholder="${esc(p.ar.client || '—')}"></label>
         <label>العميل بالإنجليزي<input name="c_en" dir="ltr" maxlength="120" value="${esc(o.c_en || '')}" placeholder="${esc(p.en.client || '—')}"></label>` : ''}
-        <label class="full">لينك Google Drive للمشروع كامل (يظهر للعملاء اللي جايين من لينك العميل بس)<input name="drive" dir="ltr" maxlength="400" value="${esc(o.drive || '')}" placeholder="https://drive.google.com/drive/folders/..."></label>
+        <label class="full">لينك المشروع كامل — Google Drive أو OneDrive (يظهر للعملاء اللي جايين من لينك العميل بس)<input name="drive" dir="ltr" maxlength="400" value="${esc(o.drive || p.drive || '')}" placeholder="https://drive.google.com/... أو https://1drv.ms/..."></label>
         <div class="tl full">صورة الكافر — اضغط على الصورة اللي عايزها:</div>
         <div class="th">${p.images.map((im, i) => `<button type="button" data-i="${i}" class="${i === cv ? 'on' : ''}" aria-label="${i + 1}"><img src="${esc(im)}" alt="" loading="lazy"></button>`).join('')}</div>
         <div class="act"><button class="btn s" type="button" data-save>حفظ</button>
@@ -240,7 +240,7 @@ async function saveProject(box) {
   for (const k of ['t_ar', 't_en', 'd_ar', 'd_en', 'c_ar', 'c_en', 'drive']) {
     const el = box.querySelector(`[name="${k}"]`); if (!el) continue;
     const v = el.value.trim();
-    if (k === 'drive' && v && !/^https:\/\/(drive|docs)\.google\.com\/[^\s<>"'`]{1,400}$/.test(v)) { msg.style.color = '#B3261E'; msg.textContent = 'لينك Drive لازم يبدأ بـ https://drive.google.com/'; el.focus(); return; }
+    if (k === 'drive' && v && !/^https:\/\/((drive|docs)\.google\.com|1drv\.ms|onedrive\.live\.com|[a-z0-9-]+\.sharepoint\.com)\/[^\s<>"'`]{1,400}$/.test(v)) { msg.style.color = '#B3261E'; msg.textContent = 'اللينك لازم يكون من Google Drive أو OneDrive ويبدأ بـ https://'; el.focus(); return; }
     if (/[<>`]/.test(v)) { msg.style.color = '#B3261E'; msg.textContent = 'النص فيه رموز غير مسموحة (< > `).'; return; }
     o[k] = v;
   }
